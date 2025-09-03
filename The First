@@ -1,0 +1,117 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
+import { Calendar } from "lucide-react";
+
+export default function StrongTogether() {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Danke für Ihre Nachricht! Wir melden uns in Kürze.");
+  };
+
+  return (
+    <div className="font-sans text-gray-800">
+      {/* Header */}
+      <header className="bg-blue-900 text-white p-6 flex justify-between items-center">
+        <h1 className="text-2xl font-bold">Strong Together</h1>
+        <nav className="space-x-6">
+          <a href="#home" className="hover:underline">Home</a>
+          <a href="#about" className="hover:underline">Über mich</a>
+          <a href="#services" className="hover:underline">Leistungen</a>
+          <a href="#benefits" className="hover:underline">Nutzen</a>
+          <a href="#contact" className="hover:underline">Kontakt</a>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section id="home" className="bg-gray-100 p-12 text-center">
+        <motion.h2 
+          className="text-4xl font-bold mb-4"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          Starke Teams – Starke Unternehmen
+        </motion.h2>
+        <p className="text-lg mb-6">Coaching & Teambuilding für nachhaltigen Erfolg.</p>
+        <Button className="bg-blue-900 text-white">Jetzt Erstgespräch vereinbaren</Button>
+      </section>
+
+      {/* Über mich */}
+      <section id="about" className="p-12 max-w-4xl mx-auto">
+        <h3 className="text-2xl font-bold mb-4 text-blue-900">Über mich</h3>
+        <p>
+          Ich helfe Unternehmen dabei, Mitarbeiter zu motivieren, Zusammenarbeit zu fördern und eine starke Unternehmenskultur aufzubauen.
+          Mit praxisnahen Workshops, interaktiven Teamevents und inspirierenden Coachings ermögliche ich Teams, ihr volles Potenzial zu entfalten –
+          mit Spaß, Energie und nachhaltiger Wirkung.
+        </p>
+      </section>
+
+      {/* Leistungen */}
+      <section id="services" className="p-12 bg-gray-50">
+        <h3 className="text-2xl font-bold mb-8 text-blue-900 text-center">Leistungen</h3>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { title: "Workshops", desc: "Motivation, Kommunikation, Konfliktlösung, Leadership" },
+            { title: "Teambuilding-Events", desc: "Indoor, Outdoor & digitale Formate" },
+            { title: "Führungskräfte-Coaching", desc: "Mitarbeiterführung, Resilienz, Motivationstechniken" },
+          ].map((service, i) => (
+            <Card key={i} className="shadow-md rounded-2xl">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-semibold mb-2">{service.title}</h4>
+                <p>{service.desc}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Nutzen */}
+      <section id="benefits" className="p-12 max-w-4xl mx-auto">
+        <h3 className="text-2xl font-bold mb-4 text-blue-900">Nutzen für Ihr Unternehmen</h3>
+        <ul className="list-disc ml-6 space-y-2">
+          <li>Motivierte Mitarbeiter steigern Produktivität & Kreativität</li>
+          <li>Starke Teams reduzieren Konflikte & Fluktuation</li>
+          <li>Positive Unternehmenskultur bindet Fachkräfte langfristig</li>
+          <li>Individuelle Lösungen – angepasst an Ihre Unternehmensziele</li>
+        </ul>
+      </section>
+
+      {/* Kontakt */}
+      <section id="contact" className="p-12 bg-gray-50">
+        <h3 className="text-2xl font-bold mb-4 text-blue-900">Kontakt & Terminbuchung</h3>
+        <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-4">
+          <Input type="text" name="name" placeholder="Ihr Name" value={formData.name} onChange={handleChange} required />
+          <Input type="email" name="email" placeholder="Ihre E-Mail" value={formData.email} onChange={handleChange} required />
+          <Textarea name="message" placeholder="Ihre Nachricht" value={formData.message} onChange={handleChange} required />
+          <Button type="submit" className="bg-blue-900 text-white w-full">Nachricht senden</Button>
+        </form>
+
+        <div className="text-center mt-8">
+          <p className="mb-2">Oder direkt einen Termin buchen:</p>
+          <a
+            href="https://calendly.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-4 py-2 bg-blue-900 text-white rounded-xl hover:bg-blue-700"
+          >
+            <Calendar className="mr-2" /> Termin jetzt buchen
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-blue-900 text-white text-center p-4 mt-12">
+        <p>© {new Date().getFullYear()} Strong Together – Coaching & Teambuilding</p>
+      </footer>
+    </div>
+  );
+}
